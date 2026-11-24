@@ -299,7 +299,6 @@ def rms_norm_backward(dy, x, inv_rms, normalized_shape, weight, eps=1e-5):
             M, N, rows_per_program, *extra_args,
             multibuffer=multibuffer,
         )
-        dw = sum_dim(partial_buffer, dim=[0], dtype=x.dtype)
 
     return dx, dw
 
